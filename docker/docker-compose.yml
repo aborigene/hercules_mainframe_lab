@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  hercules-mainframe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hercules_mvs
+    hostname: hercules
+    ports:
+      - "3270:3270"     # TN3270 terminal access
+      - "8038:8038"     # Hercules HTTP console
+      - "3505:3505"     # Card reader
+      - "3506:3506"     # Card punch
+      - "1403:1403"     # Line printer
+      - "2121:21"       # FTP
+      - "3390:3390"     # DASD access
+      - "1414:1414"     # MQ listener
+    volumes:
+      - ./config:/opt/hercules/config:ro
+      - ./datasets:/opt/hercules/datasets
+      - ./logs:/opt/hercules/logs
+      - ./jcl:/opt/hercules/jcl
+      - ./spool:/opt/hercules/spool
+    environment:
+      - HERCULES_CNF=/opt/hercules/config/hercules.cnf
+      - TZ=America/New_York
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    networks:
+      - mainframe-network
+    # Resource limits
+    mem_limit: 4g
+    cpus: 2
+
+  # Optional: x3270 terminal emulator in browser
+  x3270-web:
+    image: simeononsecurity/x3270
+    container_name: x3270_terminal
+    ports:
+      - "8080:80"
+    environment:
+      - HOSTIP=hercules-mainframe
+      - HOSTPORT=3270
+    depends_on:
+      - hercules-mainframe
+    networks:
+      - mainframe-network
+    restart: unless-stopped
+
+networks:
+  mainframe-network:
+    driver: bridge
+
+volumes:
+  datasets:
+  spool:

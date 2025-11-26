@@ -1,0 +1,39 @@
+# Hercules runtime files
+*.log
+*.trace
+*.core
+dasdcopy
+dasdconv
+dasdls
+dasdseq
+
+# MVS datasets
+datasets/*.3390
+datasets/*.3380
+datasets/*.ckd
+*.shadow
+
+# JES spool
+spool/
+punch/
+
+# Logs
+logs/
+*.out
+
+# Docker
+.env
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Temporary files
+tmp/
+temp/
+*.tmp

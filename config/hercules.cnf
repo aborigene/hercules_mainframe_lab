@@ -1,0 +1,102 @@
+#------------------------------------------------------------------------------
+# Hercules Configuration File for MVS 3.8j with CICS, JES2, and MQ
+#------------------------------------------------------------------------------
+
+# System Parameters
+CPUSERIAL 000611
+CPUMODEL  3033
+CPUVERID  FD
+MAINSIZE  64
+XPNDSIZE  0
+NUMCPU    2
+MAXCPU    2
+
+# Console and Logging
+CNSLPORT  8038
+HTTPPORT  8038 noauth userid password
+HTTPROOT  /opt/hercules/tk4/http
+MODPATH   /opt/hercules/lib/hercules
+LDMOD     dyninst tcpip
+
+# Console Configuration
+DIAG8CMD  enable
+SHCMDOPT  disable nodiag8
+
+# Device Definitions
+
+# Console
+0009 3215-C / noprompt
+000C 3505 ./jcl/reader.txt eof
+000D 3525 ./spool/punch.txt ascii crlf
+000E 1403 ./spool/printer.txt crlf
+
+# DASD - Direct Access Storage Devices
+# System Residence Volumes
+0148 3350 ./datasets/mvsres.3350
+0149 3350 ./datasets/mvs000.3350
+
+# Public Volumes  
+014A 3350 ./datasets/pub000.3350
+014B 3350 ./datasets/pub001.3350
+
+# Page Datasets
+0150 3350 ./datasets/page00.3350
+0151 3350 ./datasets/page01.3350
+
+# User Volumes
+0240 3350 ./datasets/work00.3350
+0241 3350 ./datasets/work01.3350
+
+# CICS Volumes
+0340 3350 ./datasets/cics00.3350
+
+# Spool Volumes (JES2)
+0440 3350 ./datasets/spool0.3350
+0441 3350 ./datasets/spool1.3350
+
+# Tape Drives
+0480 3420 ./datasets/tape0.aws
+0481 3420 ./datasets/tape1.aws
+
+# Communication Devices
+# TN3270 Terminal Definitions
+0700.16 3270 * 3270
+
+# CTCA - Channel-to-Channel Adapter (for MQ)
+0E20.2  CTCA  30880 /dev/net/tun
+
+# Operator Messages
+SHRDPORT  3390
+
+# Performance Options
+HERCPRIO  0
+TODPRIO   0
+DEVPRIO   8
+CPUPRIO   15
+
+# Feature Configuration
+ARCHLVL   S/370
+ECPSVM    YES
+LOADPARM  0120....
+SYSEPOCH  1900
+TZOFFSET  -0500
+
+# Storage Configuration  
+STORAGE   64M
+XSTORAGE  0
+
+# Automatic Operator
+#------------------------------------------------------------------------------
+# Auto-start JES2 and CICS
+#------------------------------------------------------------------------------
+AUTOIPL   148
+
+# Logging
+LOGOPT    TIMESTAMP
+LOGFILE   /opt/hercules/logs/hercules.log
+
+# Panel refresh rate
+PANRATE   FAST
+
+# HTTP Server options
+#HTTPROOT /opt/hercules/http
